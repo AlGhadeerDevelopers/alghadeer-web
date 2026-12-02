@@ -223,14 +223,45 @@ export default function HomePage() {
         <CostEstimator />
       </section>
 
-      <footer className="max-w-6xl mx-auto px-6 py-10 border-t border-current/10 text-xs opacity-75 flex flex-wrap justify-between items-center gap-4 relative z-10">
-        <div>
-          <strong className="opacity-100">{COMPANY.legalName}</strong> — {COMPANY.address}
-        </div>
-        <div className="flex items-center gap-4">
-          <a href={`mailto:${COMPANY.email}`} className="hover:underline">{COMPANY.email}</a>
-          <span>{COMPANY.phone}</span>
-          <a href={COMPANY.facebook} target="_blank" rel="noreferrer" className="hover:underline font-semibold">Facebook</a>
+      <footer className="max-w-6xl mx-auto px-6 pt-14 pb-10 relative z-10">
+        <div className="liquid-glass rounded-3xl p-8 md:p-10">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-current/10 text-xs">
+            <div className="md:col-span-2 space-y-3">
+              <div className="flex items-center gap-3">
+                <img src="/logo.png" alt="Al Ghadeer Digital Services Logo" className="w-10 h-10 rounded-full object-contain" />
+                <div>
+                  <div className="font-display font-extrabold text-sm tracking-tight">{COMPANY.legalName}</div>
+                  <div className="font-mono text-[10.5px] opacity-70">SECP CUIN: {COMPANY.cuin} • FBR NTN: {COMPANY.ntn} • UNGM #{COMPANY.ungm}</div>
+                </div>
+              </div>
+              <p className="opacity-75 leading-relaxed max-w-md">{COMPANY.address}</p>
+            </div>
+
+            <div className="space-y-2.5">
+              <div className="font-bold uppercase tracking-wider text-[11px]" style={{ color: theme.accent }}>Ecosystem</div>
+              <div className="flex flex-col gap-1.5 opacity-80">
+                <a href="#services" className="hover:opacity-100 transition">Enterprise Services</a>
+                <a href="#portfolio" className="hover:opacity-100 transition">Software Portfolio</a>
+                <a href={process.env.NEXT_PUBLIC_ACADEMY_URL || "#"} target="_blank" rel="noreferrer" className="hover:opacity-100 transition">Al Ghadeer Academy</a>
+                <a href={process.env.NEXT_PUBLIC_PORTAL_URL || "#"} target="_blank" rel="noreferrer" className="hover:opacity-100 transition">Cloud ERP &amp; Client Portal</a>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <div className="font-bold uppercase tracking-wider text-[11px]" style={{ color: theme.accent }}>Contact &amp; Official</div>
+              <div className="flex flex-col gap-1.5 opacity-80">
+                <a href={`mailto:${COMPANY.email}`} className="hover:underline">{COMPANY.email}</a>
+                <span>{COMPANY.phone}</span>
+                <a href={COMPANY.facebook} target="_blank" rel="noreferrer" className="hover:underline font-semibold">Official Facebook Page</a>
+                <a href="https://leap.secp.gov.pk/#/verify-company-info/0368510" target="_blank" rel="noreferrer" className="hover:underline">Verify SECP Registration</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-6 flex flex-wrap justify-between items-center gap-3 text-[11.5px] opacity-75">
+            <div>&copy; {new Date().getFullYear()} <strong>{COMPANY.legalName}</strong>. All Rights Reserved.</div>
+            <div className="font-mono">Incorporated in Pakistan • SECP CUIN {COMPANY.cuin}</div>
+          </div>
         </div>
       </footer>
     </main>
