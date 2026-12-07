@@ -4,17 +4,16 @@ const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
-      colors: {
-        obsidian: "#090B0E",
-        alabaster: "#F8F9FA",
-        emeraldBrand: "#10B981",
-        emeraldDeep: "#034729",
-        goldBrand: "#D4A853",
-      },
       fontFamily: {
-        display: ["var(--font-space)", "sans-serif"],
-        sans: ["var(--font-jakarta)", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        display: ["var(--font-space)", "system-ui", "sans-serif"],
+        sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      colors: {
+        obsidian: "#050A0E",
+        alabaster: "#F7F9F8",
+        emeraldBrand: "#064E3B",
+        goldBrand: "#C59B27",
       },
     },
   },
